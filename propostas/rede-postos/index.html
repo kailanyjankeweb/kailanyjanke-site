@@ -195,25 +195,50 @@ ul.clean li{margin-bottom:8px}
 @media(max-width:900px){.journeys,.admin,.duo{grid-template-columns:minmax(0,1fr)}.phone{position:relative;top:0}.hero .top{grid-template-columns:minmax(0,1fr)}.branches{grid-template-columns:repeat(2,minmax(0,1fr))}.branch::before{display:none}}
 @media(max-width:600px){.bgrid{grid-template-columns:minmax(0,1fr)}nav a{display:none}.stops{grid-template-columns:minmax(0,1fr);margin-top:20px;gap:14px}.price,.terms,.next{grid-template-columns:minmax(0,1fr)}.branches{grid-template-columns:minmax(0,1fr)}.gr,.axis{grid-template-columns:minmax(0,1fr);gap:4px}.axis div:first-child{display:none}.need td:first-child{width:40%}.desk .in{grid-template-columns:minmax(0,1fr)}.side{display:none}.phone{width:300px;height:600px}}
 @media(prefers-reduced-motion:reduce){.hl,.mv,.arm,.wh,.fuel{animation:none}html{scroll-behavior:auto}}
+
+.price.p3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-bottom:36px}
+.ba .lab{font-size:14px;font-weight:600;color:var(--soft);margin-bottom:8px}
+.warn{list-style:none;margin:12px 0 0;padding:0}
+.warn li{font-size:15px;padding:6px 0 6px 22px;position:relative;color:var(--ink)}
+.warn li::before{content:"";position:absolute;left:0;top:13px;width:10px;height:10px;border-radius:50%;background:var(--red)}
+.warn.ok li::before{background:#1D7A46}
+.gmap.dull .m{filter:grayscale(.6) brightness(.9)}
+.how{counter-reset:h;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.how li{border-top:3px solid var(--ink);padding-top:12px;counter-increment:h}
+.how li b{display:block;font-family:Archivo,Arial,sans-serif;font-size:17px;margin-bottom:4px}
+.how li span{font-size:15px;color:var(--soft)}
+.note{margin-top:28px;padding:18px 22px;border-radius:12px;background:var(--panel);border:1px solid var(--rule);font-size:15px}
+.lpside{position:sticky;top:90px}
+.lpgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+.wire{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:14px;display:grid;gap:8px}
+.wire div{border-radius:8px;padding:12px 14px;background:color-mix(in srgb,var(--rule) 45%,var(--panel));font-size:15px}
+.wire div b{display:block;font-size:15px}
+.wire div span{font-size:13px;color:var(--soft)}
+.wire .top1{background:var(--asphalt);color:#F1F2F3;padding:20px 14px}
+.wire .top1 span{color:#C9CED4}
+.wire .opt2{border:1.5px dashed var(--red);background:color-mix(in srgb,var(--red) 6%,var(--panel))}
+@media(max-width:900px){.lpside{position:static}.how{grid-template-columns:repeat(2,minmax(0,1fr))}.lpgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.price.p3,.ba,.how{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
 <nav aria-label="Seções">
-<b class="brand"><img src="logo-viamais-claro.png" alt="Via Mais Rede de Postos" width="47" height="40"><span>Proposta de site</span></b>
-<a href="#visao">Visão</a><a href="#estrutura">Estrutura</a><a href="#jornadas">Jornadas</a><a href="#painel">Painel</a><a href="#google">Google</a><a href="#prazo">Prazo</a><a href="#investimento">Investimento</a>
+<b class="brand"><img src="logo-viamais-claro.png" alt="Via Mais Rede de Postos" width="47" height="40"><span>Proposta</span></b>
+<a href="#visao">Visão</a><a href="#pedido">O pedido</a><a href="#google">Google</a><a href="#lp">Landing page</a><a href="#prazo">Prazo</a><a href="#investimento">Investimento</a>
 </nav>
 
 <header class="band hero" id="visao">
 <div class="wrap">
 <div class="top">
 <div>
-<h1>Site da Via Mais: do Google até o posto certo</h1>
-<p class="sum">Um site que mostra as 30 unidades no Rio Grande do Sul, em Santa Catarina e no Paraná e o que cada uma oferece, deixa a equipe atualizar as promoções sozinha e liga cada posto ao seu perfil no Google Maps.</p>
+<h1>Via Mais organizada no Google e com uma página oficial</h1>
+<p class="sum">Primeiro passo: padronizar o perfil das 30 unidades no Google, com fotos oficiais, horários e serviços certos, e criar uma landing page objetiva, com valores, contatos, vagas e o app. Simples de manter, mesmo com a rede chegando a 60 postos.</p>
 </div>
 <div class="figs">
-<div><strong>30</strong><span>unidades no mapa</span></div>
-<div><strong>1</strong><span>painel pra equipe</span></div>
-<div><strong>20</strong><span>dias úteis, no máximo</span></div>
+<div><strong>30</strong><span>perfis padronizados</span></div>
+<div><strong>1</strong><span>página oficial</span></div>
+<div><strong>10</strong><span>dias úteis pra LP</span></div>
 </div>
 </div>
 <div class="scene"><svg viewBox="0 0 1240 300" role="img" aria-label="Ilustração: um carro chega ao posto, o frentista abastece e o carro segue viagem">
@@ -237,121 +262,87 @@ ul.clean li{margin-bottom:8px}
 </svg></div>
 <div class="stops">
 <div class="stop"><h3>Busca no Google</h3><p>“posto perto de mim”, “troca de óleo”</p></div>
-<div class="stop"><h3>Perfil no Maps</h3><p>Horário, fotos e o link pro site</p></div>
-<div class="stop"><h3>Página da unidade</h3><p>Serviços, promoções e contato</p></div>
+<div class="stop"><h3>Perfil no Maps</h3><p>Fotos oficiais, horário e serviços certos</p></div>
+<div class="stop"><h3>Página oficial</h3><p>Valores, contatos, vagas e o app</p></div>
 <div class="stop"><h3>Como chegar</h3><p>Rota no Maps ou no Waze</p></div>
 <div class="stop"><h3>No posto</h3><p>Cliente chega sabendo o que vai encontrar</p></div>
 </div>
 </div>
 </header>
 
-<section class="band">
+<section class="band" id="pedido">
 <div class="wrap">
-<h2>Cada pedido de vocês tem um lugar no site</h2>
-<p class="lede">O ponto de partida foi o que vocês contaram. Esta é a resposta pra cada item.</p>
+<h2>O que a Via Mais precisa agora</h2>
+<p class="lede">A direção quer começar pelo Google e ter uma página mais simples e objetiva. Esta é a resposta pra cada ponto.</p>
 <div class="scroll">
 <table class="need">
-<thead><tr><th>O que vocês pediram</th><th>Como o site resolve</th></tr></thead>
+<thead><tr><th>O que vocês pediram</th><th>Como fica</th></tr></thead>
 <tbody>
-<tr><td>Mapa com a localização dos postos</td><td>Página “Nossos postos” com as 30 unidades no mapa e em lista, da mais perto pra mais longe.</td></tr>
-<tr><td>Saber o que cada unidade tem</td><td>Filtros por cidade e por serviço (conveniência, troca de óleo e os outros), e uma página própria pra cada posto.</td></tr>
-<tr><td>Promoções que dá pra atualizar</td><td>Painel onde a equipe publica, agenda e tira promoções do ar, escolhendo em quais unidades valem.</td></tr>
-<tr><td>Divulgar o aplicativo</td><td>Página do app, destaque na home e chamadas nas promoções levando direto pras lojas.</td></tr>
-<tr><td>Trabalhe conosco</td><td>Formulário completo, no estilo de um currículo: dados, disponibilidade, experiências, formação e objetivo. O RH recebe tudo padronizado, separado por cidade, unidade e área.</td></tr>
-<tr><td>Unidades bem apresentadas no Google</td><td>Perfil de cada posto no Google Maps organizado e ligado à página da unidade no site.</td></tr>
+<tr><td>Tirar fotos inadequadas das unidades no Google</td><td>Denúncia das fotos inadequadas pro Google remover e fotos oficiais da rede em destaque em todas as unidades.</td></tr>
+<tr><td>Deixar as unidades num padrão</td><td>Mesmo nome, categoria, horários, telefone, serviços e logo nos 30 perfis.</td></tr>
+<tr><td>Uma página mais simples</td><td>Landing page única, sem subpáginas, com os valores da empresa, contatos, vagas e o app.</td></tr>
+<tr><td>Contato pra trabalhar conosco e pro financeiro</td><td>Canais separados, cada um levando pra pessoa certa.</td></tr>
+<tr><td>Botão pra baixar o app</td><td>Botões da App Store e da Google Play em destaque.</td></tr>
+<tr><td>A rede está crescendo pra 60 postos</td><td>Unidade nova entra rápido: um perfil novo no Google e uma linha na lista da página.</td></tr>
 </tbody>
 </table>
 </div>
 </div>
 </section>
 
-<section class="band" id="estrutura" style="background:color-mix(in srgb,var(--rule) 35%,var(--bg))">
+<section class="band" id="google" style="background:color-mix(in srgb,var(--rule) 35%,var(--bg))">
 <div class="wrap">
-<h2>A estrutura do site</h2>
-<p class="lede">Nove páginas organizadas pelo que a pessoa veio fazer. A página da unidade é um modelo só, que se repete pros 30 postos.</p>
-<div class="tree">
-<div class="root"><h3>Home</h3><span>Busca de postos, atalhos de serviço, promoção da semana e chamada pro app</span></div>
-<div class="branches">
-<div class="branch"><h3>Encontrar um posto</h3><div class="pg key"><b>Nossos postos</b><span>Mapa e lista com filtros por cidade e serviço</span></div><div class="pg key"><b>Página da unidade ×30</b><span>Endereço, horário, serviços, fotos, rota e promoções</span></div></div>
-<div class="branch"><h3>Ofertas</h3><div class="pg"><b>Promoções</b><span>Ofertas no ar, com filtro por unidade</span></div><div class="pg"><b>Aplicativo</b><span>Benefícios e links pras lojas</span></div></div>
-<div class="branch"><h3>A rede</h3><div class="pg"><b>Sobre a rede</b><span>História, números e valores</span></div><div class="pg"><b>Trabalhe conosco</b><span>Formulário de currículo completo</span></div></div>
-<div class="branch"><h3>Atendimento</h3><div class="pg"><b>Contato e ouvidoria</b><span>Formulário e canais da rede</span></div><div class="pg"><b>Privacidade</b><span>Política exigida pela LGPD</span></div></div>
+<h2>Primeiro passo: as 30 unidades padronizadas no Google</h2>
+<p class="lede">É o primeiro contato de muita gente com a rede, antes mesmo de chegar no posto. Organizo o perfil de cada unidade na conta da Via Mais, todos no mesmo padrão.</p>
+<div class="ba">
+<div><p class="lab">Como costuma estar</p>
+<div class="gmap dull"><div class="m"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice"><path d="M-10 110 C80 90 140 120 220 80 S350 40 410 60" stroke="#fff" stroke-width="14" fill="none"/><path d="M120 -10 L160 160" stroke="#fff" stroke-width="10"/><g transform="translate(205 62)"><path d="M0 0 C-12 -14 -12 -30 0 -34 C12 -30 12 -14 0 0Z" fill="#8C939C"/><circle cy="-22" r="5" fill="#fff"/></g></svg></div>
+<div class="c"><h3>Posto de combustível</h3><p class="small">Unidade sem padrão de nome</p>
+<ul class="warn"><li>Fotos enviadas por clientes em destaque</li><li>Horários e serviços diferentes entre unidades</li><li>Sem logo e sem link oficial da rede</li></ul></div></div></div>
+<div><p class="lab">Como fica</p>
+<div class="gmap"><div class="m"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice"><path d="M-10 110 C80 90 140 120 220 80 S350 40 410 60" stroke="#fff" stroke-width="14" fill="none"/><path d="M120 -10 L160 160" stroke="#fff" stroke-width="10"/><path d="M300 -10 L270 160" stroke="#F3F1E8" stroke-width="8"/><g transform="translate(205 62)"><path d="M0 0 C-12 -14 -12 -30 0 -34 C12 -30 12 -14 0 0Z" fill="#D7263D"/><circle cy="-22" r="5" fill="#fff"/></g></svg></div>
+<div class="c"><div style="display:flex;gap:12px;align-items:center;margin-bottom:6px"><img src="logo-viamais.png" alt="" style="height:46px;width:auto;background:#fff;border-radius:8px;padding:4px;border:1px solid var(--rule)"><h3>Via Mais · Unidade Centro</h3></div>
+<ul class="warn ok"><li>Fotos oficiais da rede e logo</li><li>Horário, telefone e serviços certos</li><li>Link pra página oficial da Via Mais</li></ul>
+<div class="gbtn"><span>Rotas</span><span class="site">Site</span><span>Ligar</span></div></div></div></div>
 </div>
-</div>
+<h3 style="margin-bottom:14px">Como funciona</h3>
+<ol class="how">
+<li><b>Acesso</b><span>Vocês criam uma conta Google da rede e me adicionam como administradora.</span></li>
+<li><b>Levantamento</b><span>Encontro as 30 unidades, recupero as que já existem e evito perfis duplicados.</span></li>
+<li><b>Padronização</b><span>Nome, categoria, horários, telefone, serviços e logo iguais em todas.</span></li>
+<li><b>Fotos oficiais</b><span>Fotos da rede em cada unidade, pra elas virarem o destaque do perfil.</span></li>
+<li><b>Limpeza</b><span>Denúncia das fotos e informações inadequadas pro Google remover.</span></li>
+</ol>
+<p class="note"><b>Importante sobre as fotos:</b> fotos que clientes postam no Google não podem ser apagadas direto, nem pelo dono do perfil. Elas são denunciadas e quem decide a remoção é o Google. Com fotos oficiais boas, as dos clientes perdem destaque. Os perfis ficam sempre na conta da Via Mais.</p>
 </div>
 </section>
 
-<section class="band" id="jornadas">
+<section class="band" id="lp">
 <div class="wrap">
-<h2>Como as pessoas usam o site, tela por tela</h2>
-<p class="lede">Escolha quem está usando e avance pelos passos. A tela ao lado mostra o que a pessoa vê no celular em cada momento.</p>
-<div class="journeys">
-<div>
-<div class="tabs" role="tablist" id="tabs"></div>
-<ol class="steps" id="steps"></ol>
-<div class="ctls"><button class="ctl" id="prev" type="button">Voltar</button><button class="ctl go" id="next" type="button">Próximo passo</button><span class="small" id="count"></span></div>
-<p class="small" style="margin-top:18px">Unidades e promoções das telas são ilustrativas. O visual final segue a identidade da Via Mais.</p>
+<h2>Uma página oficial, objetiva e fácil de manter</h2>
+<p class="lede">Uma landing page só, sem subpáginas. Tudo o que a direção pediu num lugar, pronto pra crescer junto com a rede.</p>
+<div class="lpgrid">
+<div class="wire" aria-label="Estrutura da landing page">
+<div class="top1"><b>Topo</b><span>Logo, frase da rede e botão pro app</span></div>
+<div><b>Quem somos e valores</b><span>A história e o jeito Via Mais de atender</span></div>
+<div><b>Onde estamos</b><span>Cidades e lista das unidades, cada uma com link pro Google</span></div>
+<div class="opt2"><b>Mapa com todas as unidades</b><span>Na versão completa</span></div>
+<div><b>App Via Mais</b><span>Benefícios e botões da App Store e da Google Play</span></div>
+<div><b>Trabalhe conosco</b><span>Contato direto pro RH</span></div>
+<div class="opt2"><b>Formulário completo de currículo</b><span>Na versão completa: dados, experiências e objetivo</span></div>
+<div><b>Financeiro e fornecedores</b><span>Contato separado pras questões financeiras</span></div>
+<div><b>Atendimento e rodapé</b><span>Canais da rede e política de privacidade</span></div>
 </div>
-<div class="phone" aria-live="polite"><div class="scr" id="scr"></div></div>
-</div>
-</div>
-</section>
-
-<section class="band" id="painel" style="background:color-mix(in srgb,var(--rule) 35%,var(--bg))">
-<div class="wrap">
-<h2>A equipe de vocês atualiza tudo, sem depender de mim</h2>
-<p class="lede">Um painel com acesso só ao que muda no dia a dia: promoções e dados das unidades. O layout fica protegido, e eu entrego com treinamento.</p>
-<div class="admin">
-<div class="desk" aria-label="Exemplo do painel: nova promoção">
-<div class="bar"><i></i><i></i><i></i></div>
-<div class="in">
-<div class="side"><span class="on">Promoções</span><span>Unidades</span><span>Banner da home</span></div>
-<div class="form">
-<h3>Nova promoção</h3>
-<div class="f"><label>Título</label><div class="v">20% off na lavagem completa</div></div>
-<div class="f"><label>Imagem</label><div class="v">arte-lavagem-novembro.jpg</div></div>
-<div class="f"><label>Válida até</label><div class="v">30/11/2026</div></div>
-<div class="f"><label>Vale nas unidades</label><div class="boxes"><span class="y">Centro</span><span class="y">Jardim</span><span>Rodovia km 18</span><span>Bairro Industrial</span></div></div>
-<span class="pub">Publicar</span>
-</div>
-</div>
-</div>
-<div>
-<h3 style="margin-bottom:6px">Promoções no painel</h3>
-<p class="small">Cada uma entra e sai do ar sozinha, pela data.</p>
-<ul class="live">
-<li><span>20% off na lavagem completa</span><span class="st a">No ar até 30/11</span></li>
-<li><span>Café + pão de queijo por R$ 9,90</span><span class="st b">Agendada pra 01/12</span></li>
-<li><span>Troca de óleo com filtro grátis</span><span class="st c">Encerrada em 15/11</span></li>
-</ul>
-<p style="margin-top:20px">O mesmo painel atualiza horário, serviços e fotos de cada unidade. Se um posto passa a ter lava-jato, basta marcar a opção e ele já aparece no filtro.</p>
-</div>
-</div>
-</div>
-</section>
-
-<section class="band" id="google">
-<div class="wrap duo">
-<div>
-<h2>Cada posto bem apresentado no Google Maps</h2>
-<p class="lede" style="margin-bottom:16px">É o que aparece quando alguém busca um posto perto. Organizo o perfil das 30 unidades e ligo cada um à página daquela unidade no site.</p>
-<h3>O que está incluso</h3>
+<div class="lpside">
+<h3 style="margin-bottom:10px">Por que esse formato funciona pra rede</h3>
 <ul class="clean">
-<li>Criar ou reivindicar o perfil de cada unidade</li>
-<li>Acompanhar a verificação de cada perfil</li>
-<li>Endereço, horário, serviços e fotos</li>
-<li>Link de cada perfil pra página da unidade</li>
+<li>É direto: quem entra encontra o app, os contatos e as unidades sem procurar.</li>
+<li>Cresce sem refazer: unidade nova é só uma linha na lista, com o link do perfil dela no Google.</li>
+<li>Conversa com o Google: cada perfil leva pra página oficial, e a página leva pra cada perfil.</li>
+<li>Substitui o Linktree como endereço oficial da Via Mais.</li>
+<li>Feita pro celular, rápida e com textos escritos pra rede.</li>
 </ul>
-<p class="small" style="margin-top:16px">A verificação pode pedir vídeo ou código por carta no endereço. Por isso preciso de um contato em cada posto, e esse prazo depende do Google.</p>
-</div>
-<div class="gmap" aria-label="Exemplo de perfil de unidade no mapa">
-<div class="m"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice"><path d="M-10 110 C80 90 140 120 220 80 S350 40 410 60" stroke="#fff" stroke-width="14" fill="none"/><path d="M120 -10 L160 160" stroke="#fff" stroke-width="10"/><path d="M300 -10 L270 160" stroke="#F3F1E8" stroke-width="8"/><g transform="translate(205 62)"><path d="M0 0 C-12 -14 -12 -30 0 -34 C12 -30 12 -14 0 0Z" fill="#D7263D"/><circle cy="-22" r="5" fill="#fff"/></g></svg></div>
-<div class="c">
-<div style="display:flex;gap:12px;align-items:center;margin-bottom:6px"><img src="logo-viamais.png" alt="" style="height:46px;width:auto;background:#fff;border-radius:8px;padding:4px;border:1px solid var(--rule)"><h3>Via Mais · Unidade Centro</h3></div>
-<p class="small">Posto de combustível · Av. Principal, 1200</p>
-<p style="margin-top:8px;color:#1D7A46;font-weight:600">Aberto 24 horas</p>
-<p class="small">Conveniência · Troca de óleo · Calibragem</p>
-<div class="gbtn"><span>Rotas</span><span class="site">Site da unidade</span><span>Ligar</span></div>
+<p class="small" style="margin-top:16px">Os blocos com borda tracejada entram só na versão completa.</p>
 </div>
 </div>
 </div>
@@ -359,40 +350,41 @@ ul.clean li{margin-bottom:8px}
 
 <section class="band" id="prazo" style="background:color-mix(in srgb,var(--rule) 35%,var(--bg))">
 <div class="wrap">
-<h2>Até 20 dias úteis, com aprovação de vocês em cada etapa</h2>
-<p class="lede">O prazo conta a partir do briefing. Cada etapa só avança com o ok de vocês, então não tem surpresa no final.</p>
+<h2>Até 10 dias úteis, com as duas frentes em paralelo</h2>
+<p class="lede">A landing page fica pronta em até 10 dias úteis a partir do briefing. No Google, o trabalho da minha parte leva o mesmo período. As verificações e remoções dependem do tempo de resposta do Google.</p>
 <div class="gantt" id="gantt"></div>
-<div class="axis" style="margin-top:8px"><div></div><div><span>dia 1</span><span>5</span><span>10</span><span>15</span><span>20</span></div></div>
+<div class="axis" style="margin-top:8px"><div></div><div><span>dia 1</span><span>3</span><span>5</span><span>8</span><span>10</span></div></div>
 </div>
 </section>
 
 <section class="band" id="investimento">
 <div class="wrap">
 <h2>Investimento</h2>
-<p class="lede">Duas formas de fazer: só o site, ou o site com os perfis das 30 unidades no Google.</p>
-<div class="price">
-<div class="opt"><span class="tag q">Site</span><h3>Site institucional completo</h3><strong>R$ 6.900</strong><p>Todas as páginas, mapa com filtros, página de cada unidade e painel.</p></div>
-<div class="opt best"><span class="tag">Recomendado</span><h3>Site + perfis no Google</h3><strong>R$ 9.900</strong><p>Tudo do site, mais os 30 perfis organizados e ligados às páginas.</p></div>
+<p class="lede">Vocês podem começar pelo Google e fazer a página depois, ou fazer as duas coisas juntas.</p>
+<div class="price p3">
+<div class="opt best"><span class="tag">Por onde começar</span><h3>Perfis no Google</h3><strong>R$ 3.000</strong><p>As 30 unidades padronizadas, com fotos oficiais e limpeza.</p></div>
+<div class="opt"><span class="tag q">Landing page</span><h3>Essencial</h3><strong>R$ 1.497</strong><p>Página oficial com valores, unidades, app e contatos.</p></div>
+<div class="opt"><span class="tag q">Landing page</span><h3>Completa</h3><strong>R$ 1.997</strong><p>Tudo da essencial, mais formulário de currículo e mapa.</p></div>
 </div>
 <div class="bonus">
-<h3>Bônus ao fechar com a Via Mais</h3>
-<p class="small">Inclusos nos dois formatos.</p>
+<h3>Bônus ao fechar Google + landing page</h3>
+<p class="small">Valem com qualquer uma das duas versões da página.</p>
 <div class="bgrid">
 <div><b>Link na bio da Via Mais</b><span>Uma página com a cara da rede no lugar do Linktree, levando pro site, pro app e pro WhatsApp.</span></div>
-<div><b>Kit de lançamento</b><span>3 artes pro Instagram, entre post e stories, anunciando o site novo.</span></div>
-<div><b>Cartaz com QR code</b><span>Arte A4 pronta pra imprimir nos postos, levando pra página da unidade e pro Trabalhe conosco.</span></div>
+<div><b>Kit de lançamento</b><span>3 artes pro Instagram, entre post e stories, anunciando a página nova.</span></div>
+<div><b>Cartaz com QR code</b><span>Arte A4 pra imprimir nos postos, levando pro perfil da unidade no Google.</span></div>
 </div>
 </div>
 <div class="scroll">
 <table class="cmp">
-<thead><tr><th>O que entra</th><th>Site</th><th>Site + Google</th></tr></thead>
+<thead><tr><th>Landing page</th><th>Essencial</th><th>Completa</th></tr></thead>
 <tbody id="cmp"></tbody>
 </table>
 </div>
 <div class="terms">
-<div><span class="small">Pagamento</span><strong>40 · 30 · 30</strong><p>40% na assinatura, 30% na aprovação do design e 30% na entrega. Ou no cartão, com taxas.</p></div>
-<div><span class="small">Manutenção mensal</span><strong>R$ 350/mês</strong><p>Hospedagem, backups, atualizações, segurança, suporte e pequenos ajustes.</p></div>
-<div><span class="small">O site é de vocês</span><strong>No nome da rede</strong><p>Domínio e hospedagem registrados no nome da empresa, com acesso de vocês.</p></div>
+<div><span class="small">Pagamento</span><strong>50 · 50</strong><p>50% na assinatura e 50% na entrega. Ou no cartão, com taxas.</p></div>
+<div><span class="small">Página no ar</span><strong>R$ 30/mês</strong><p>Hospedagem, mais o domínio por R$ 40 por ano, registrados no nome da Via Mais.</p></div>
+<div><span class="small">Google sempre em ordem (opcional)</span><strong>R$ 350/mês</strong><p>Acompanhamento das 30 unidades: fotos novas, sugestões e padrão. Unidade nova: R$ 100.</p></div>
 </div>
 </div>
 </section>
@@ -401,9 +393,9 @@ ul.clean li{margin-bottom:8px}
 <div class="wrap">
 <h2>Próximos passos</h2>
 <div class="next">
-<div><b>Vocês escolhem o formato</b><span>Site, ou site com os perfis no Google.</span></div>
+<div><b>Vocês escolhem o formato</b><span>Google, landing page, ou os dois juntos.</span></div>
 <div><b>Contrato e primeira parcela</b><span>E já reservo a agenda de produção.</span></div>
-<div><b>Briefing e planilha</b><span>Dados das 30 unidades, logo, cores e fotos.</span></div>
+<div><b>Acesso e planilha</b><span>Conta Google da rede, dados das unidades e fotos.</span></div>
 </div>
 <div class="contact">
 <span>Kailany Janke · Web designer</span>
@@ -415,45 +407,9 @@ ul.clean li{margin-bottom:8px}
 
 <script>
 {
-const hdr='<div class="sb"><span>9:41</span><span>5G</span></div><div class="hd"><img src="logo-viamais.png" alt="Via Mais" style="height:34px;width:auto;display:block"><b></b><span class="burger"></span></div>';
-const H=(k,h)=>k===h?' hl':'';
-const mapSvg=(on)=>'<svg viewBox="0 0 280 150" preserveAspectRatio="xMidYMid slice"><path d="M-10 100 C60 80 120 120 180 70 S260 30 300 40" stroke="#fff" stroke-width="12" fill="none"/><path d="M90 -10 L120 160" stroke="#fff" stroke-width="8"/><path d="M220 -10 L200 160" stroke="#F7F6F0" stroke-width="7"/>'+[[60,88,1],[150,96,1],[214,58,0],[245,120,0]].map(([x,y,a])=>'<g transform="translate('+x+' '+y+')" opacity="'+(on&&!a?0.3:1)+'"><path d="M0 0 C-9 -10 -9 -22 0 -25 C9 -22 9 -10 0 0Z" fill="#D7263D"/><circle cy="-16" r="3.5" fill="#fff"/></g>').join('')+'</svg>';
-const S={
-home:h=>hdr+'<div class="bd"><div class="mhero"><h4>Encontre o posto mais perto de você</h4><div class="inp'+(h==='search'?'':' ph')+H('search',h)+'">'+(h==='search'?'troca de óleo':'Cidade, bairro ou serviço')+'</div><div class="chips" style="margin-top:10px"><span class="chip">Conveniência</span><span class="chip">Troca de óleo</span><span class="chip">Lava-jato</span><span class="chip">24h</span></div></div><div class="promo'+H('promo',h)+'"><span class="mut" style="color:#FFD9DE">Promoção da semana</span><strong>20% off na lavagem completa</strong><span style="font-size:12px">Até 30/11 · Centro e Jardim</span></div><div class="card row" style="align-items:center"><div><h5>Baixe o App Via Mais</h5><span class="mut">Ofertas e benefícios no celular</span></div><span class="btn" style="flex:0 0 auto;padding:7px 12px">Baixar</span></div><div class="foot"><span>Nossos postos</span><span>Promoções</span><span>Sobre</span><span class="'+H('jobs',h).trim()+'" style="padding:0 4px;font-weight:600;color:#16191D">Trabalhe conosco</span><span>Contato</span></div></div>',
-postos:h=>hdr+'<div class="bd"><h5 style="font:800 18px Archivo,Arial;margin:0">Nossos postos</h5><div class="chips"><span class="chip">Todas as cidades</span><span class="chip on">Troca de óleo</span><span class="chip">24h</span><span class="chip">Lava-jato</span></div><div class="map">'+mapSvg(true)+'</div><span class="mut">2 unidades com troca de óleo</span><div class="card'+H('first',h)+'"><h5>Unidade Centro</h5><span class="mut">Av. Principal, 1200 · 1,2 km</span><div class="ok" style="margin-top:4px"><span class="dot"></span>Aberto 24 horas</div></div><div class="card"><h5>Unidade Bairro Industrial</h5><span class="mut">Rua das Indústrias, 85 · 3,8 km</span><div class="ok" style="margin-top:4px"><span class="dot"></span>Aberto até 22h</div></div></div>',
-unidade:h=>hdr+'<div class="bd"><span class="mut">Nossos postos ›</span><h5 style="font:800 20px/1.1 Archivo,Arial;margin:0">Unidade Centro</h5><span class="mut">Av. Principal, 1200 · Centro</span><div class="ok"><span class="dot"></span>Aberto agora · 24 horas</div><div class="row"><span class="btn'+H('route',h)+'">Como chegar</span><span class="btn alt">WhatsApp</span></div><div class="svc'+H('services',h)+'"><div>Conveniência</div><div>Troca de óleo</div><div>Calibragem</div><div>Lava-jato</div></div><div class="promo" style="padding:12px"><strong style="font-size:17px">20% off na lavagem completa</strong><span style="font-size:12px">Vale nesta unidade até 30/11</span></div></div>',
-rota:h=>S.unidade('')+'',
-promos:h=>hdr+'<div class="bd"><h5 style="font:800 18px Archivo,Arial;margin:0">Promoções</h5><div class="inp'+H('filter',h)+'">Unidade: Centro ▾</div><div class="promo"><strong style="font-size:18px">20% off na lavagem completa</strong><span style="font-size:12px">Até 30/11</span></div><div class="card"><h5>Café + pão de queijo por R$ 9,90</h5><span class="mut">Conveniência · a partir de 01/12</span></div><div class="card"><h5>Calibragem grátis com o app</h5><span class="mut">Todas as unidades</span></div></div>',
-promo:h=>hdr+'<div class="bd"><span class="mut">Promoções ›</span><div class="promo" style="padding:22px 16px"><strong style="font-size:26px">20% off na lavagem completa</strong></div><div class="card'+H('valid',h)+'"><h5>Válida até 30/11/2026</h5><span class="mut">Vale nas unidades Centro e Jardim</span></div><p style="margin:0">Apresente o cupom do app no caixa da lavagem.</p><span class="btn">Pegar cupom no app</span></div>',
-app:h=>hdr+'<div class="bd"><h5 style="font:800 20px/1.1 Archivo,Arial;margin:0">App Via Mais</h5><div class="card"><h5>Cupons exclusivos</h5><span class="mut">Promoções que só existem no app</span></div><div class="card"><h5>Postos perto de você</h5><span class="mut">Com rota em um toque</span></div><div class="row'+H('stores',h)+'"><span class="btn" style="background:#16191D">App Store</span><span class="btn" style="background:#16191D">Google Play</span></div></div>',
-trabalhe:h=>hdr+'<div class="bd"><h5 style="font:800 20px/1.1 Archivo,Arial;margin:0">Trabalhe conosco</h5><span class="mut">Escolha a cidade e a área que combina com você.</span><div class="inp">Cidade: Pelotas ▾</div><div class="card'+H('first',h)+'"><h5>Pista e atendimento</h5><span class="mut">Frentista, caixa</span></div><div class="card"><h5>Conveniência</h5><span class="mut">Atendente, repositor</span></div><div class="card"><h5>Troca de óleo e lava-jato</h5><span class="mut">Técnico, lavador</span></div></div>',
-cv1:h=>hdr+'<div class="bd"><h5 style="font:800 18px Archivo,Arial;margin:0">Seu currículo</h5><div><span class="mut">Etapa 1 de 3 · Seus dados</span><div style="height:5px;background:#E3E3DF;border-radius:3px;margin-top:5px"><div style="height:5px;width:33%;background:#D7263D;border-radius:3px"></div></div></div><div class="inp">Ana Souza</div><div class="inp">(53) 90000-0000</div><div class="row"><div class="inp">Pelotas ▾</div><div class="inp">Centro ▾</div></div><span class="mut">Disponibilidade</span><div class="chips"><span class="chip on">Manhã</span><span class="chip on">Tarde</span><span class="chip">Noite</span><span class="chip">Fins de semana</span></div><span class="mut">Já trabalhou em posto?</span><div class="chips"><span class="chip">Sim</span><span class="chip on">Não</span></div><span class="btn'+H('next',h)+'">Continuar</span></div>',
-cv2:h=>hdr+'<div class="bd"><h5 style="font:800 18px Archivo,Arial;margin:0">Seu currículo</h5><div><span class="mut">Etapa 3 de 3 · Experiência e objetivo</span><div style="height:5px;background:#E3E3DF;border-radius:3px;margin-top:5px"><div style="height:5px;width:100%;background:#D7263D;border-radius:3px"></div></div></div><div class="card"><h5>Atendente de caixa</h5><span class="mut">Supermercado · 2023 a 2025</span></div><span class="mut" style="color:#1857A8;font-weight:600">+ Adicionar experiência</span><div class="inp">Formação: ensino médio completo</div><div class="inp" style="min-height:46px">Objetivo: crescer na área de atendimento e aprender a rotina da pista.</div><div class="inp ph">Anexo opcional: curriculo-ana.pdf</div><span class="mut">✓ Autorizo o uso dos meus dados para este processo seletivo, conforme a política de privacidade.</span><span class="btn'+H('send',h)+'">Enviar currículo</span></div>',
-ok:h=>hdr+'<div class="bd" style="text-align:center"><div class="check">✓</div><h5 style="font:800 18px Archivo,Arial;margin:0">Currículo enviado</h5><span class="mut">Recebemos seu currículo para Pista e atendimento, Unidade Centro.</span></div>'
-};
-S.rota=h=>{const u=S.unidade('');return u.replace(/<\/div>$/,'<div class="sheet"><h5 style="font:700 14px Archivo,Arial;margin:0 0 8px">Abrir rota com</h5><div class="row'+H('route',h)+'"><span class="btn">Google Maps</span><span class="btn alt">Waze</span></div></div></div>')};
-const J=[
-{name:'Motorista procurando troca de óleo',steps:[['home','search','Busca o serviço','Na home, digita “troca de óleo” ou toca no atalho do serviço.'],['postos','first','Vê só quem atende','O mapa e a lista mostram as unidades com troca de óleo, da mais perto pra mais longe.'],['unidade','services','Confere a unidade','Horário, serviços, contato e as promoções que valem ali.'],['rota','route','Vai até o posto','Um toque abre a rota no Google Maps ou no Waze.']]},
-{name:'Cliente vendo uma promoção',steps:[['home','promo','Vê a promoção da semana','Destaque na home, trocado pela equipe no painel.'],['promos','filter','Filtra pela unidade dele','Aparecem só as ofertas que valem no posto que ele usa.'],['promo','valid','Confere validade e onde vale','Data e unidades ficam claras, sem dúvida no caixa.'],['app','stores','Baixa o app','A promoção leva direto pro App Via Mais.']]},
-{name:'Pessoa procurando emprego',steps:[['home','jobs','Acha o Trabalhe conosco','Link fixo no menu e no rodapé de todas as páginas.'],['trabalhe','first','Escolhe cidade e área','As áreas ficam separadas, pra o currículo chegar no lugar certo.'],['cv1','next','Preenche os dados','Nome, contato, cidade, unidade e disponibilidade de horário.'],['cv2','send','Conta a experiência e o objetivo','Experiências anteriores, formação e o que a pessoa busca. O anexo é opcional.'],['ok','','Pronto','O RH recebe um currículo completo e padronizado, já com cidade, unidade e área.']]}
-];
-let j=0,s=0;
-const tabs=document.getElementById('tabs'),steps=document.getElementById('steps'),scr=document.getElementById('scr'),count=document.getElementById('count'),prev=document.getElementById('prev'),next=document.getElementById('next');
-const render=()=>{
-tabs.innerHTML=J.map((x,i)=>'<button class="tab" role="tab" type="button" id="tab-'+i+'" aria-selected="'+(i===j)+'" data-j="'+i+'">'+x.name+'</button>').join('');
-steps.innerHTML=J[j].steps.map((x,i)=>'<li><button class="step" type="button" id="step-'+i+'" data-s="'+i+'" aria-current="'+(i===s)+'"><span class="n">Passo '+(i+1)+'</span><b>'+x[2]+'</b><span>'+x[3]+'</span></button></li>').join('');
-const st=J[j].steps[s];scr.innerHTML=S[st[0]](st[1]);
-count.textContent=(s+1)+' de '+J[j].steps.length;
-prev.disabled=s===0;next.textContent=s===J[j].steps.length-1?(j<J.length-1?'Próxima jornada':'Recomeçar'):'Próximo passo';
-};
-tabs.addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(!b)return;j=+b.dataset.j;s=0;render()});
-steps.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;s=+b.dataset.s;render()});
-prev.addEventListener('click',()=>{if(s>0){s--;render()}});
-next.addEventListener('click',()=>{if(s<J[j].steps.length-1){s++}else{j=(j+1)%J.length;s=0}render()});
-render();
-const G=[['Imersão','briefing e planilha',1,3,''],['Estrutura e textos','pra aprovação',4,7,''],['Design exclusivo','pra aprovação',8,13,''],['Implementação','e treinamento da equipe',14,20,''],['Perfis no Google','em paralelo, depende das verificações',4,20,'g']];
-document.getElementById('gantt').innerHTML=G.map(([a,b,x,y,c])=>'<div class="gr"><div class="lbl">'+a+'<span>'+b+'</span></div><div class="track"><div class="barx '+c+'" style="left:'+((x-1)/20*100)+'%;width:'+((y-x+1)/20*100)+'%">dias '+x+' a '+y+'</div></div></div>').join('');
-const C=[['Home, sobre, contato, privacidade e app',1,1],['Nossos postos, com mapa e filtros',1,1],['Página própria pra cada uma das 30 unidades',1,1],['Promoções e trabalhe conosco com formulário de currículo',1,1],['Painel pra equipe e treinamento',1,1],['Textos do site',1,1],['Perfis das 30 unidades no Google Maps',0,1],['Verificação, fotos e link pro site em cada perfil',0,1],['Bônus: link na bio, kit de lançamento e cartaz com QR code',1,1]];
+const G=[['Landing page','briefing e textos',1,4,''],['','design, pra aprovação',5,7,''],['','implementação',8,10,''],['Perfis no Google','acesso e levantamento',1,3,'g'],['','padronização, fotos e limpeza',4,10,'g']];
+document.getElementById('gantt').innerHTML=G.map(([a,b,x,y,c])=>'<div class="gr"><div class="lbl">'+(a||'&nbsp;')+'<span>'+b+'</span></div><div class="track"><div class="barx '+c+'" style="left:'+((x-1)/10*100)+'%;width:'+((y-x+1)/10*100)+'%">dias '+x+' a '+y+'</div></div></div>').join('');
+const C=[['Até 8 seções, com textos escritos pra rede',1,1],['Valores da empresa e apresentação da rede',1,1],['Lista das unidades com link pro Google de cada uma',1,1],['Botões do App Via Mais',1,1],['Contatos separados: RH, financeiro e atendimento',1,1],['Formulário completo de currículo',0,1],['Mapa com todas as unidades',0,1],['Feita pro celular e rápida',1,1]];
 document.getElementById('cmp').innerHTML=C.map(([a,b,c])=>'<tr><td>'+a+'</td><td class="'+(b?'y':'no')+'">'+(b?'Incluso':'Não incluso')+'</td><td class="'+(c?'y':'no')+'">'+(c?'Incluso':'Não incluso')+'</td></tr>').join('');
 const secs=[...document.querySelectorAll('header.band,section.band,footer.band')];
 document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select'))return;if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const y=window.scrollY+80;let i=secs.findIndex(el=>el.offsetTop>y)-1;if(i<-1)i=secs.length-1;if(i<0)i=0;const t=e.key==='ArrowRight'?Math.min(i+1,secs.length-1):Math.max(i-1,0);secs[t].scrollIntoView({behavior:'smooth'});e.preventDefault()});
