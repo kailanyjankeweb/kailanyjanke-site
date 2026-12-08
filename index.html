@@ -2,6 +2,13 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<!-- Google tag (Analytics) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5P7JQBZS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kailany Janke Web Designer</title>
 <meta name="description" content="Landing pages exclusivas para profissionais liberais: estratégia, copy e design para seus clientes escolherem o seu negócio.">
@@ -745,6 +752,16 @@ footer a:hover{color:var(--rose)}
   var MSG = "Oi, Kailany! Conheci seu trabalho pela página e gostaria de receber uma proposta para criar minha landing page.";
   var url = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(MSG);
   document.querySelectorAll(".js-wa").forEach(function(a){ a.href = url; a.target = "_blank"; a.rel = "noopener"; });
+
+  // Analytics: cada clique no WhatsApp conta como lead
+  document.querySelectorAll(".js-wa").forEach(function(a){
+    a.addEventListener("click", function(){
+      if (typeof gtag !== "function") return;
+      var box = a.closest("section,header,footer");
+      var onde = a.classList.contains("float-wa") ? "botao-flutuante" : (box ? (box.id || box.className.split(" ")[0] || box.tagName.toLowerCase()) : "pagina");
+      gtag("event", "generate_lead", { method: "whatsapp", button_location: onde });
+    });
+  });
 
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
