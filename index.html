@@ -9,6 +9,16 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
+<!-- Meta Pixel -->
+<script>
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+  document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1954814755892339');
+  fbq('track', 'PageView');
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kailany Janke Web Designer</title>
 <meta name="description" content="Landing pages exclusivas para profissionais liberais: estratégia, copy e design para seus clientes escolherem o seu negócio.">
@@ -753,13 +763,13 @@ footer a:hover{color:var(--rose)}
   var url = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(MSG);
   document.querySelectorAll(".js-wa").forEach(function(a){ a.href = url; a.target = "_blank"; a.rel = "noopener"; });
 
-  // Analytics: cada clique no WhatsApp conta como lead
+  // Analytics e Meta Pixel: cada clique no WhatsApp conta como lead
   document.querySelectorAll(".js-wa").forEach(function(a){
     a.addEventListener("click", function(){
-      if (typeof gtag !== "function") return;
       var box = a.closest("section,header,footer");
       var onde = a.classList.contains("float-wa") ? "botao-flutuante" : (box ? (box.id || box.className.split(" ")[0] || box.tagName.toLowerCase()) : "pagina");
-      gtag("event", "generate_lead", { method: "whatsapp", button_location: onde });
+      if (typeof gtag === "function") gtag("event", "generate_lead", { method: "whatsapp", button_location: onde });
+      if (typeof fbq === "function") fbq("track", "Lead", { content_name: onde });
     });
   });
 
