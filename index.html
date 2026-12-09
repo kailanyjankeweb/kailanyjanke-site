@@ -59,7 +59,8 @@
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.nw{display:inline-block}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
 main{overflow-x:clip}
 a{color:inherit}
@@ -148,7 +149,9 @@ section{padding-block:clamp(84px,11vw,140px);position:relative}
 .pill.up{text-transform:uppercase;letter-spacing:.12em;font-size:.74rem}
 .hero h1{font-size:clamp(2.4rem,3.6vw,3.3rem);font-weight:400;letter-spacing:-.035em;line-height:1.04}
 .hero h1 .ln{display:block;white-space:nowrap}
-.hero-copy{width:min-content}
+@media (min-width:901px){.hero-copy{width:min-content}}
+@media (max-width:900px){.hero h1 .ln{white-space:normal}.hero-copy{min-width:0}}
+.hero h1.fit .ln{white-space:nowrap}
 .hero h1 .hl,.caps .hl{font-style:italic;white-space:nowrap;padding-right:.08em;color:var(--rose);
   background:linear-gradient(100deg,var(--rose) 0%,var(--rose) 40%,#FCEFD6 50%,var(--rose) 60%,var(--rose) 100%);background-size:280% 100%;background-position:100% 0;
   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:hlshine 5.5s 1.4s ease-in-out infinite}
@@ -342,9 +345,8 @@ footer .kjm{font-size:38px}
 .step p{color:var(--muted)}
 .step .ok{display:inline-flex;gap:.4em;align-items:center;margin-top:.8rem;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rose);border:1px solid color-mix(in srgb,var(--rose) 45%,transparent);padding:4px 11px;border-radius:999px;font-weight:600}
 .proc-close{font-family:var(--display);font-size:1.3rem;font-weight:300;line-height:1.4;margin-block:.6rem .2rem;max-width:30ch}
-@media (max-width:880px){.proc>.wrap{grid-template-columns:1fr}.proc-side{position:static}.step{position:relative;top:auto;grid-template-columns:52px 1fr;padding:24px 22px}.step .n{font-size:2.2rem}
+@media (max-width:880px){.proc>.wrap{grid-template-columns:minmax(0,1fr)}.proc-side{position:static}.step{position:relative;top:auto;grid-template-columns:52px 1fr;padding:24px 22px}.step .n{font-size:2.2rem}
   .proc h2{font-size:min(clamp(2.1rem,4.6vw,3.6rem),calc((100vw - 36px) / 10))}
-  .proc h2 .nw{white-space:nowrap}
   .proc-facts{flex-wrap:nowrap}
   .proc-facts li{flex:0 1 auto;min-width:0;padding-right:16px;margin-right:16px}
   .proc-facts span{text-wrap:balance;line-height:1.4}
@@ -406,7 +408,6 @@ footer .kjm{font-size:38px}
 .faq details[open] .pm::before,.faq details[open] .pm::after{background:var(--bg)}
 .faq details p{color:var(--muted);padding:0 3rem 26px 0;max-width:62ch}
 .faq details p strong{color:var(--fg);font-weight:600}
-.port h2 .nw{white-space:nowrap}
 .faq details[open] p{animation:up .6s var(--ease)}
 @media (max-width:880px){.faq>.wrap{grid-template-columns:1fr}.faq details p{padding-right:0}}
 
@@ -783,6 +784,27 @@ footer a:hover{color:var(--rose)}
       if (typeof fbq === "function") fbq("track", "Lead", { content_name: onde });
     });
   });
+
+  // Headline: mantém as 3 linhas e diminui a fonte se o celular usar letra maior
+  (function(){
+    var h = document.querySelector(".hero h1"); if (!h) return;
+    var lines = h.querySelectorAll(".ln");
+    function widest(){ var m = 0; for (var i = 0; i < lines.length; i++){ var r = document.createRange(); r.selectNodeContents(lines[i]); m = Math.max(m, r.getBoundingClientRect().width); } return m; }
+    function fit(){
+      h.style.fontSize = ""; h.classList.add("fit");
+      for (var k = 0; k < 4; k++){
+        var wr = h.closest(".wrap") || document.body, cs = getComputedStyle(wr);
+        var cw = wr.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), m = widest();
+        if (m <= cw + 0.5) break;
+        h.style.fontSize = (parseFloat(getComputedStyle(h).fontSize) * cw / m * 0.985) + "px";
+      }
+      var lead = document.querySelector(".hero .lead");
+      if (lead) lead.style.maxWidth = Math.ceil(widest()) + "px";
+    }
+    fit();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    window.addEventListener("resize", fit);
+  })();
 
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
